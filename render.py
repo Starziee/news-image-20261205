@@ -1099,15 +1099,21 @@ def build():
     p1, p2, p3 = "Saturday ", "5", " December 2026"
     total = tw(d, p1, fd) + tw(d, p2, fd) + tw(d, p3, fd)
     x = (W - total) / 2
-    d.text((x, 98), p1, font=fd, fill=INK)
+    # Date at y=90 (was 98) and subhead at y=145 (was 142): the "y"
+    # descender of "Saturday" (ink to y=152) struck through the subhead
+    # (ink from y=146) — a 6px overlap. Split the fix: date up 8 so its
+    # descender ends at y=144, subhead down 3 so its top ink starts at
+    # y=149 — 4 clean rows between them, and the subhead (bottom ink
+    # y=161) still clears the numbers label (top ink y=164).
+    d.text((x, 90), p1, font=fd, fill=INK)
     x += tw(d, p1, fd)
-    d.text((x, 98), p2, font=fd, fill=GOLD)
+    d.text((x, 90), p2, font=fd, fill=GOLD)
     x += tw(d, p2, fd)
-    d.text((x, 98), p3, font=fd, fill=INK)
+    d.text((x, 90), p3, font=fd, fill=INK)
     sub = ("Russian strikes kill 12 · US executes Fort Hood gunman · "
            "Reko Diq mine siege ends · Gambia votes")
     fsub = F("serif_i", 13)
-    d.text(((W - tw(d, sub, fsub)) / 2, 142), sub, font=fsub, fill=(52, 48, 42))
+    d.text(((W - tw(d, sub, fsub)) / 2, 145), sub, font=fsub, fill=(52, 48, 42))
     # ---- numbers strip ----
     d.text((14, 162), "SATURDAY IN NUMBERS", font=F("sans_b", 9), fill=RED)
     d.text((1010 - tw(d, "ALL FIGURES FROM 5 DECEMBER 2026", F("sans", 8)), 163),
