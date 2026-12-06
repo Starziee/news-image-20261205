@@ -1078,12 +1078,12 @@ def build():
     mast = "THE WORLD IN ONE DAY"
     fm = F("serif_blk", 44)
     mw = tw(d, mast, fm)
-    bevel_text(d, ((W - mw) / 2, 12), mast, fm, face=INK,
-               edge=(140, 110, 70), dx=2, dy=2)
-    d.text((14, 58), "SATURDAY EDITION · 30 STORIES · 6 CONTINENTS",
+    bevel_text(d, ((W - mw) / 2, 10), mast, fm, face=INK,
+               edge=(140, 110, 70), dx=2, dy=1)
+    d.text((14, 60), "SATURDAY EDITION · 30 STORIES · 6 CONTINENTS",
            font=F("sans_b", 10), fill=INK)
     right = "ALL FROM 5 DEC 2026 · TIMES UTC"
-    d.text((1010 - tw(d, right, F("sans_b", 10)), 58), right,
+    d.text((1010 - tw(d, right, F("sans_b", 10)), 60), right,
            font=F("sans_b", 10), fill=INK)
     d.line([(14, 72), (1010, 72)], fill=GOLD, width=1)
     # ---- red strip ----
